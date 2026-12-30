@@ -5,7 +5,9 @@ in
 {
   imports = [
     ./devenv/languages.nix
+    ./devenv/packages.nix
     ./devenv/services.nix
+    ./devenv/processes.nix
     ./devenv/hooks.nix
     ./devenv/scripts.nix
     ./devenv/shell.nix

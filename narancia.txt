@@ -7,7 +7,8 @@ felarx/
 ├── .ocamlformat
 ├── .pre-commit-config.yaml
 ├── .vscode/
-│   └── settings.json
+│   ├── settings.json
+│   └── tasks.json
 ├── backend/
 │   └── dune-project
 ├── devenv/
@@ -19,6 +20,7 @@ felarx/
 │   │   ├── nixfmt.nix
 │   │   ├── ocamlformat.nix
 │   │   ├── prettier.nix
+│   │   ├── shellcheck.nix
 │   │   └── trim-trailing-whitespace.nix
 │   ├── hooks.nix
 │   ├── languages/
@@ -33,8 +35,11 @@ felarx/
 │   │   └── vue.nix
 │   ├── languages.nix
 │   ├── packages/
+│   │   ├── core.nix
+│   │   ├── narancia.nix
 │   │   └── prettier.nix
 │   ├── packages.nix
+│   ├── processes.nix
 │   ├── scripts.nix
 │   ├── services.nix
 │   └── shell.nix
@@ -44,18 +49,24 @@ felarx/
 ├── docs/
 │   ├── client/
 │   │   └── .keep
-│   └── dev/
-│       └── .keep
+│   ├── dev/
+│   │   └── .keep
+│   └── README.md
 ├── dune-workspace
 ├── narancia.txt
+├── nix/
+│   ├── .keep
+│   └── scripts/
+│       └── build-assets.nu
 ├── README.md
 └── scripts/
     ├── dev/
     │   ├── dev-build.scm
     │   ├── dev-check.scm
     │   ├── dev-db.scm
-    │   └── dev-up.scm
+    │   ├── dev-up.scm
+    │   └── lib.scm
     ├── prod/
-    │   └── .keep
+    │   └── verify.scm
     └── vscode/
         └── vscode-setup.sh

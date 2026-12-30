@@ -10,11 +10,10 @@
     ./languages/nushell.nix
 
     # frontend
+    ./languages/javascript.nix
     ./languages/typescript.nix
     ./languages/vue.nix
     ./languages/elm.nix
-    ./languages/javascript.nix
-    ./languages/javascript.nix
 
     # dev
     ./languages/nix.nix

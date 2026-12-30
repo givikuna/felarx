@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Felarx: Dev Up",
+      "type": "shell",
+      "command": "dev-up",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Felarx: Build All",
+      "type": "shell",
+      "command": "dev-build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Felarx: Check All",
+      "type": "shell",
+      "command": "dev-check",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Felarx: DB Migrate",
+      "type": "shell",
+      "command": "dev-db-migrate",
+      "problemMatcher": []
+    },
+    {
+      "label": "Felarx: DB Backup (Keep 2)",
+      "type": "shell",
+      "command": "dev-db-backup",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -5,22 +5,77 @@
     "caqti",
     "cmarkit",
     "depexts",
+    "execlp",
     "findlib",
+    "fname",
+    "getcwd",
+    "getenv",
+    "guileeee",
     "inplace",
+    "isready",
     "janestreet",
     "libev",
     "narancia",
     "ocamlformat",
+    "ocamllsp",
     "odoc",
+    "popen",
+    "psql",
+    "rdelim",
     "runtest",
+    "scandir",
+    "shellcheck",
+    "srfi",
+    "TIMESTAMPTZ",
+    "toplevel",
     "utop",
     "yojson"
   ],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/.devenv": true,
+    "**/.direnv": true,
+    "**/_build": true,
+    "**/elm-stuff": true,
+    "**/node_modules": true,
+    "public": true
+  },
+  "search.exclude": {
+    "**/.devenv": true,
+    "**/_build": true,
+    "**/elm-stuff": true,
+    "**/node_modules": true,
+    "devenv.lock": true,
+    "narancia.txt": true,
+    "public": true
+  },
   "ocaml.sandbox": {
     "kind": "global"
   },
   "[ocaml]": {
-    "editor.defaultFormatter": "ocamllabs.ocaml-platform",
-    "editor.formatOnSave": true
+    "editor.defaultFormatter": "ocamllabs.ocaml-platform"
+  },
+  "[nix]": {
+    "editor.defaultFormatter": "jnoortheen.nix-ide"
+  },
+  "nix.enableLanguageServer": true,
+  "nix.serverPath": "nil",
+  "nix.formatterPath": "nixfmt",
+  "[elm]": {},
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "Vue.volar"
+  },
+  "[astro]": {
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   }
 }

@@ -1,8 +1,7 @@
-{ ... }: {
-  git-hooks.hooks = {
-    prettier = {
-      enable = true;
-      files = "^frontend/.*\\.(ts|vue|astro|css|json)$";
-    };
+{ ... }:
+{
+  git-hooks.hooks.prettier = {
+    enable = true;
+    files = "^frontend/.*\\.(ts|vue|css|json)$";
   };
 }

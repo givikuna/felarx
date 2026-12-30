@@ -1,6 +1,13 @@
 { ... }:
+let
+  guileRun = script: ''
+    ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+    exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/${script}" "$@"
+  '';
+in
 {
   scripts = {
+    # ocaml & dune
     ocaml-lock.exec = "dune pkg lock";
     ocaml-deps.exec = "dune build @pkg-install";
     ocaml-depexts.exec = "dune show depexts";
@@ -10,36 +17,46 @@
     ocaml-fmt.exec = "dune fmt";
     ocaml-test.exec = "dune runtest";
 
-    dev-up.exec = ''
-      exec guile --no-auto-compile scripts/dev-up.scm "$@"
-    '';
-
-    dev-build.exec = ''
-      exec guile --no-auto-compile scripts/dev-build.scm "$@"
-    '';
-
-    dev-check.exec = ''
-      exec guile --no-auto-compile scripts/dev-check.scm "$@"
-    '';
-
+    # dev lifecycle (guileeee scheme)
+    dev-up.exec = guileRun "scripts/dev/dev-up.scm";
+    dev-build.exec = guileRun "scripts/dev/dev-build.scm";
+    dev-check.exec = guileRun "scripts/dev/dev-check.scm";
     dev-db-migrate.exec = ''
-      exec guile --no-auto-compile scripts/dev-db.scm migrate "$@"
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/scripts/dev/dev-db.scm" migrate "$@"
     '';
-
+    dev-db-reset.exec = ''
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/scripts/dev/dev-db.scm" reset "$@"
+    '';
     dev-db-backup.exec = ''
-      exec guile --no-auto-compile scripts/dev-db.scm backup "$@"
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/scripts/dev/dev-db.scm" backup "$@"
     '';
-
     dev-db-restore.exec = ''
-      exec guile --no-auto-compile scripts/dev-db.scm restore "$@"
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/scripts/dev/dev-db.scm" restore "$@"
+    '';
+    dev-db-status.exec = ''
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/scripts/dev/dev-db.scm" status "$@"
+    '';
+    dev-db-psql.exec = ''
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec guile --no-auto-compile -L "$ROOT/scripts/dev" "$ROOT/scripts/dev/dev-db.scm" psql "$@"
     '';
 
-    vscode-setup.exec = ''
-      exec bash scripts/vscode-setup.sh "$@"
-    '';
-
+    # prod build & local prod verification
     prod-build.exec = ''
-      exec nu nix/scripts/build-assets.nu "$@"
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec nu "$ROOT/nix/scripts/build-assets.nu" "$@"
+    '';
+    prod-verify.exec = guileRun "scripts/prod/prod-verify.scm";
+
+    # editor tooling (Bash)
+    vscode-setup.exec = ''
+      ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
+      exec bash "$ROOT/scripts/vscode/vscode-setup.sh" "$@"
     '';
   };
 }
