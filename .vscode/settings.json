@@ -4,6 +4,7 @@
     "cachix",
     "caqti",
     "cmarkit",
+    "depexts",
     "findlib",
     "inplace",
     "janestreet",
@@ -11,7 +12,15 @@
     "narancia",
     "ocamlformat",
     "odoc",
+    "runtest",
     "utop",
     "yojson"
-  ]
+  ],
+  "ocaml.sandbox": {
+    "kind": "global"
+  },
+  "[ocaml]": {
+    "editor.defaultFormatter": "ocamllabs.ocaml-platform",
+    "editor.formatOnSave": true
+  }
 }

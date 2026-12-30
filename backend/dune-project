@@ -1,0 +1,19 @@
+(lang dune 3.21)
+(name felarx)
+(license GPL-3.0-only)
+
+(package
+ (name felarx)
+ (synopsis "Felarx project management platform")
+ (depends
+  (ocaml (>= 5.2))
+  (dune (>= 3.21))
+  dream
+  caqti
+  caqti-lwt
+  caqti-driver-postgresql
+  yojson
+  ppx_deriving
+  ppx_deriving_yojson
+  cmarkit
+  (alcotest :with-test)))

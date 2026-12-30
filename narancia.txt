@@ -1,0 +1,61 @@
+felarx/
+├── .editorconfig
+├── .envrc
+├── .gitattributes
+├── .gitignore
+├── .narancia.json
+├── .ocamlformat
+├── .pre-commit-config.yaml
+├── .vscode/
+│   └── settings.json
+├── backend/
+│   └── dune-project
+├── devenv/
+│   ├── hooks/
+│   │   ├── check-merge-conflicts.nix
+│   │   ├── elm-format.nix
+│   │   ├── end-of-file-fixer.nix
+│   │   ├── narancia.nix
+│   │   ├── nixfmt.nix
+│   │   ├── ocamlformat.nix
+│   │   ├── prettier.nix
+│   │   └── trim-trailing-whitespace.nix
+│   ├── hooks.nix
+│   ├── languages/
+│   │   ├── elm.nix
+│   │   ├── elvish.nix
+│   │   ├── javascript.nix
+│   │   ├── nix.nix
+│   │   ├── nushell.nix
+│   │   ├── ocaml.nix
+│   │   ├── scheme.nix
+│   │   ├── typescript.nix
+│   │   └── vue.nix
+│   ├── languages.nix
+│   ├── packages/
+│   │   └── prettier.nix
+│   ├── packages.nix
+│   ├── scripts.nix
+│   ├── services.nix
+│   └── shell.nix
+├── devenv.lock
+├── devenv.nix
+├── devenv.yaml
+├── docs/
+│   ├── client/
+│   │   └── .keep
+│   └── dev/
+│       └── .keep
+├── dune-workspace
+├── narancia.txt
+├── README.md
+└── scripts/
+    ├── dev/
+    │   ├── dev-build.scm
+    │   ├── dev-check.scm
+    │   ├── dev-db.scm
+    │   └── dev-up.scm
+    ├── prod/
+    │   └── .keep
+    └── vscode/
+        └── vscode-setup.sh

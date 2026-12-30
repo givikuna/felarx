@@ -1,6 +1,15 @@
 { ... }:
 {
   scripts = {
+    ocaml-lock.exec = "dune pkg lock";
+    ocaml-deps.exec = "dune build @pkg-install";
+    ocaml-depexts.exec = "dune show depexts";
+    ocaml-build.exec = "dune build";
+    ocaml-dev.exec = ''dune exec felarx -- "$@"'';
+    ocaml-watch.exec = ''dune exec --watch felarx -- "$@"'';
+    ocaml-fmt.exec = "dune fmt";
+    ocaml-test.exec = "dune runtest";
+
     dev-up.exec = ''
       exec guile --no-auto-compile scripts/dev-up.scm "$@"
     '';

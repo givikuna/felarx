@@ -1,8 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
 {
-  packages = [
-    pkgs.delta
-  ];
+  delta.enable = true;
 
   enterShell = ''
     git config --local core.pager delta
