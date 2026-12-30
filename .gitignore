@@ -1,0 +1,26 @@
+# Compiled frontend & client-docs output
+/public/
+
+# Dev environment & local state
+/.devenv/
+/.direnv/
+/.felarx-backups/
+.devenv.flake.nix
+devenv.local.nix
+.env.local
+
+# OCaml / Dune
+/backend/_build/
+*.merlin
+
+# Frontend / Node / Astro
+/frontend/node_modules/
+/frontend/.astro/
+
+# Elm
+/client-docs/elm-stuff/
+
+# Nix build symlinks
+result
+result-*
+
