@@ -23,7 +23,7 @@ let can
   | Member { is_super_admin = true; _ } -> true
   | Member { is_super_admin = false; _ } ->
     List.exists
-      (fun (g : role_grant) ->
+      (fun (g : role_grant) : bool ->
          scope_matches ~target_scope ~ancestors:ancestor_ids g
          && List.exists (equal_permission perm) g.permissions)
       grants

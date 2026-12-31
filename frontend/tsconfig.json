@@ -3,8 +3,31 @@
     "include": [".astro/types.d.ts", "src/**/*"],
     "exclude": ["dist"],
     "compilerOptions": {
+        "allowJs": true,
+        "skipLibCheck": true,
         "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "noFallthroughCasesInSwitch": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "outDir": "./dist",
+        "allowUnreachableCode": false,
+        "allowUnusedLabels": false,
         "noImplicitAny": true,
-        "noUncheckedIndexedAccess": true
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "strictFunctionTypes": true,
+        "strictNullChecks": true,
+        "strictPropertyInitialization": true,
+        "useUnknownInCatchVariables": true,
+        "allowUmdGlobalAccess": true,
+        "noImplicitThis": true,
+        "strictBindCallApply": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitReturns": true,
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "verbatimModuleSyntax": true
     }
 }

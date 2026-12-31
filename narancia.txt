@@ -21,6 +21,7 @@ felarx/
 │   ├── lib/
 │   │   ├── api/
 │   │   │   ├── api_auth.ml
+│   │   │   ├── api_http.ml
 │   │   │   └── api_projects.ml
 │   │   ├── auth.ml
 │   │   ├── db.ml
@@ -88,6 +89,144 @@ felarx/
 │   │   └── .keep
 │   └── README.md
 ├── dune-workspace
+├── dune.lock/
+│   ├── alcotest.1.10.2.pkg
+│   ├── angstrom.0.16.1.pkg
+│   ├── asn1-combinators.0.4.1.pkg
+│   ├── astring.0.8.5.pkg
+│   ├── base-bytes.base.pkg
+│   ├── base-threads.base.pkg
+│   ├── base-unix.base.pkg
+│   ├── base64.3.5.2.pkg
+│   ├── bigarray-compat.1.1.0.pkg
+│   ├── bigstringaf.0.10.0.pkg
+│   ├── bstr.0.1.3.pkg
+│   ├── camlp-streams.5.0.1.pkg
+│   ├── caqti-driver-postgresql.2.3.0.pkg
+│   ├── caqti-lwt.2.3.2.pkg
+│   ├── caqti.2.3.2.pkg
+│   ├── cmarkit.0.4.0.pkg
+│   ├── cmdliner.2.1.2.pkg
+│   ├── compiler-cloning.enabled.pkg
+│   ├── conf-gmp-powm-sec.4.pkg
+│   ├── conf-gmp.5.pkg
+│   ├── conf-libev.4-13.pkg
+│   ├── conf-libssl.4.pkg
+│   ├── conf-pkg-config.5.pkg
+│   ├── conf-postgresql.2.pkg
+│   ├── cppo.1.8.0.pkg
+│   ├── csexp.1.6.0.pkg
+│   ├── cstruct.6.3.0.pkg
+│   ├── digestif.1.4.2.pkg
+│   ├── domain-name.0.5.0.pkg
+│   ├── dream-httpaf.1.0.0~alpha4.pkg
+│   ├── dream-pure.2.0.0.pkg
+│   ├── dream.1.0.0~alpha8.pkg
+│   ├── dune-compiledb.0.6.0.pkg
+│   ├── dune-configurator.3.23.1.pkg
+│   ├── dune-private-libs.3.23.1.pkg
+│   ├── dune-site.3.23.1.pkg
+│   ├── duration.0.3.1.pkg
+│   ├── dyn.3.23.1.pkg
+│   ├── eqaf.0.10.pkg
+│   ├── ezjsonm.1.3.0.pkg
+│   ├── faraday-lwt-unix.0.8.2.pkg
+│   ├── faraday-lwt.0.8.2.pkg
+│   ├── faraday.0.8.2.pkg
+│   ├── fmt.0.11.0.pkg
+│   ├── fpath.0.7.3.pkg
+│   ├── fs-io.3.23.1.pkg
+│   ├── gluten-lwt-unix.0.5.2.pkg
+│   ├── gluten-lwt.0.5.2.pkg
+│   ├── gluten.0.5.2.pkg
+│   ├── gmap.0.3.0.pkg
+│   ├── graphql_parser.0.14.0.pkg
+│   ├── graphql-lwt.0.14.0.pkg
+│   ├── graphql.0.14.0.pkg
+│   ├── h2-lwt-unix.0.10.0.pkg
+│   ├── h2-lwt.0.10.0.pkg
+│   ├── h2.0.10.0.pkg
+│   ├── hex.1.5.0.pkg
+│   ├── hmap.0.8.1.pkg
+│   ├── hpack.0.13.0.pkg
+│   ├── httpaf.0.7.1.pkg
+│   ├── httpun-lwt-unix.0.1.0.pkg
+│   ├── httpun-lwt.0.1.0.pkg
+│   ├── httpun-types.0.1.0.pkg
+│   ├── httpun-ws.0.2.0.pkg
+│   ├── httpun.0.1.0.pkg
+│   ├── ipaddr.5.6.2.pkg
+│   ├── jsonm.1.0.2.pkg
+│   ├── kdf.1.1.2.pkg
+│   ├── ke.0.6.pkg
+│   ├── lambdasoup.1.1.1.pkg
+│   ├── lock.dune
+│   ├── logs.0.10.0.pkg
+│   ├── lru.0.3.1.pkg
+│   ├── lwt_ppx.6.1.0.pkg
+│   ├── lwt_ssl.1.2.0.pkg
+│   ├── lwt-dllist.1.1.0.pkg
+│   ├── lwt.6.1.4.pkg
+│   ├── macaddr.5.6.2.pkg
+│   ├── magic-mime.1.3.1.pkg
+│   ├── markup.1.0.3.pkg
+│   ├── menhir.20260209.files/
+│   │   └── menhir-unvendor.patch
+│   ├── menhir.20260209.pkg
+│   ├── menhirCST.20260209.pkg
+│   ├── menhirGLR.20260209.pkg
+│   ├── menhirLib.20260209.pkg
+│   ├── menhirSdk.20260209.pkg
+│   ├── mirage-clock.4.2.0.pkg
+│   ├── mirage-crypto-ec.1.2.0.pkg
+│   ├── mirage-crypto-pk.1.2.0.pkg
+│   ├── mirage-crypto-rng-lwt.1.2.0.pkg
+│   ├── mirage-crypto-rng.1.2.0.pkg
+│   ├── mirage-crypto.1.2.0.pkg
+│   ├── mtime.2.2.0.pkg
+│   ├── multipart_form-lwt.0.8.0.pkg
+│   ├── multipart_form.0.8.0.pkg
+│   ├── num.1.6.pkg
+│   ├── ocaml-base-compiler.5.5.2.pkg
+│   ├── ocaml-compiler-libs.v0.17.0.pkg
+│   ├── ocaml-compiler.5.5.2.pkg
+│   ├── ocaml-syntax-shims.1.0.0.pkg
+│   ├── ocaml.5.5.2.pkg
+│   ├── ocamlbuild.0.16.1+dune.pkg
+│   ├── ocamlfind.1.9.8+dune.pkg
+│   ├── ocplib-endian.1.2.pkg
+│   ├── ohex.0.2.0.pkg
+│   ├── ordering.3.23.1.pkg
+│   ├── parsexp.v0.17.0.pkg
+│   ├── pecu.0.7.pkg
+│   ├── postgresql.5.4.0.pkg
+│   ├── pp.2.0.0.pkg
+│   ├── ppx_derivers.1.2.1.pkg
+│   ├── ppx_deriving_yojson.3.10.0.pkg
+│   ├── ppx_deriving.6.2.0.pkg
+│   ├── ppx_devtools-optcomp.0.1.pkg
+│   ├── ppxlib.0.39.0.pkg
+│   ├── prettym.0.0.5.pkg
+│   ├── psq.0.2.1.pkg
+│   ├── ptime.1.2.0.pkg
+│   ├── re.1.14.0.pkg
+│   ├── result.1.5.pkg
+│   ├── rresult.0.7.0.pkg
+│   ├── seq.base.pkg
+│   ├── sexplib.v0.17.0.pkg
+│   ├── sexplib0.v0.17.0.pkg
+│   ├── ssl.0.8.1.pkg
+│   ├── stdune.3.23.1.pkg
+│   ├── stringext.1.6.0.pkg
+│   ├── top-closure.3.23.1.pkg
+│   ├── topkg.1.1.1.pkg
+│   ├── uchar.0.0.2.pkg
+│   ├── unstrctrd.0.5.pkg
+│   ├── uri.4.4.0.pkg
+│   ├── uutf.1.0.4.pkg
+│   ├── x509.1.3.0.pkg
+│   ├── yojson.3.0.0.pkg
+│   └── zarith.1.14.pkg
 ├── flake.nix
 ├── frontend/
 │   ├── astro.config.mjs
@@ -95,11 +234,13 @@ felarx/
 │   ├── package.json
 │   ├── src/
 │   │   ├── components/
-│   │   │   └── ContribGraph.vue
+│   │   │   ├── ContribGraph.vue
+│   │   │   └── DepGraph.vue
 │   │   ├── env.d.ts
 │   │   ├── layouts/
 │   │   │   └── Base.astro
 │   │   ├── lib/
+│   │   │   ├── api.ts
 │   │   │   └── types.ts
 │   │   ├── pages/
 │   │   │   └── index.astro

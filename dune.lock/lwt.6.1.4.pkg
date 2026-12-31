@@ -1,0 +1,35 @@
+(version 6.1.4)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run
+      dune
+      exec
+      -p
+      %{pkg-self:name}
+      src/unix/config/discover.exe
+      --
+      --save
+      --use-libev
+      %{pkg:conf-libev:installed})
+     (run dune build -p %{pkg-self:name} -j %{jobs} @install))))))
+
+(depends
+ (all_platforms
+  (dune
+   ocaml
+   dune-configurator
+   ocplib-endian
+   ppx_devtools-optcomp
+   base-threads
+   base-unix
+   conf-libev)))
+
+(source
+ (fetch
+  (url https://github.com/ocsigen/lwt/archive/refs/tags/6.1.4.tar.gz)
+  (checksum
+   sha512=a07c1e47131461c422f3677e08091d72fc0f9d28c2f21e5e46cec07810b9a3481bd4238fe6b8bd5bbce7a9e2459299890b8b58da1c70171d87fe57e2e5e898f8)))

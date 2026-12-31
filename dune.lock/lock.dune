@@ -1,0 +1,31 @@
+(lang package 0.1)
+
+(dependency_hash 9eba4c2839d53c170ca2e44bdfd54e95)
+
+(ocaml ocaml-base-compiler)
+
+(repositories
+ (complete true)
+ (used
+  ((source
+    https://github.com/ocaml-dune/opam-overlays.git#934db65b311f36309fc0a7c198abf4bc92854c4e))
+  ((source
+    https://github.com/ocaml/opam-repository.git#1fe9e288c5c3fbd89a8905c750758d4cdda6ac06))))
+
+(expanded_solver_variable_bindings
+ (variable_values
+  (with-doc false)
+  (with-dev-setup false)
+  (post true)
+  (opam-version 2.2.0))
+ (unset_variables with-test sys-ocaml-libc dev build))
+
+(solved_for_platforms
+ ((arch x86_64)
+  (os linux))
+ ((arch arm64)
+  (os linux))
+ ((arch x86_64)
+  (os macos))
+ ((arch arm64)
+  (os macos)))

@@ -1,0 +1,15 @@
+(version 2.0.0)
+
+(build
+ (all_platforms ((action (run dune build -p %{pkg-self:name} -j %{jobs})))))
+
+(depends
+ (all_platforms
+  (base64 bigstringaf dune hmap lwt lwt_ppx ocaml ptime uri)))
+
+(source
+ (fetch
+  (url
+   https://github.com/camlworks/dream/releases/download/2.0.0/dream-2.0.0.tbz)
+  (checksum
+   sha512=f465d54c5581e16e26a722aa15b5a3d3a377941c2ef4bf394311a42bbb9f2d16f22a3c4a4ff60ef92752c3d090b606cf91c6f07267fa8de76fae8054f225892d)))
