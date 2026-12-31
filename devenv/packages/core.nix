@@ -8,5 +8,6 @@
     nixfmt-rfc-style
     postgresql_16
     shellcheck
+    rsync
   ];
 }

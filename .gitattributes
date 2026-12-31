@@ -1,6 +1,1 @@
-* text=auto eol=lf
-*.sh text eol=lf
-*.scm text eol=lf
-*.nu text eol=lf
-*.sql text eol=lf
-narancia.txt linguist-generated=true
+*.sql linguist-detectable=true

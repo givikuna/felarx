@@ -17,9 +17,13 @@ felarx/
 │   │   └── main.ml
 │   ├── dune-project
 │   ├── lib/
+│   │   ├── domain.ml
 │   │   └── dune
 │   └── migrations/
-│       └── 0001_init.sql
+│       ├── 0001_init.sql
+│       └── 0002_felarx_core_logic.sql
+├── client-docs/
+│   └── .keep
 ├── devenv/
 │   ├── hooks/
 │   │   ├── check-merge-conflicts.nix
@@ -64,6 +68,8 @@ felarx/
 │   │   └── .keep
 │   └── README.md
 ├── dune-workspace
+├── frontend/
+│   └── .keep
 ├── narancia.txt
 ├── nix/
 │   ├── .keep
