@@ -20,12 +20,20 @@ felarx/
 │   │   ├── auth.ml
 │   │   ├── domain.ml
 │   │   ├── dune
-│   │   └── engine.ml
-│   └── migrations/
-│       ├── 0001_init.sql
-│       └── 0002_felarx_core_logic.sql
+│   │   ├── engine.ml
+│   │   ├── md.ml
+│   │   └── rbac.ml
+│   ├── migrations/
+│   │   ├── 0001_init.sql
+│   │   └── 0002_felarx_core_logic.sql
+│   └── test/
+│       ├── dune
+│       └── test_engine.ml
 ├── client-docs/
 │   ├── elm.json
+│   ├── index.html
+│   ├── scaff/
+│   │   └── index.html
 │   └── src/
 │       └── Main.elm
 ├── devenv/
@@ -79,6 +87,8 @@ felarx/
 │   ├── package-lock.json
 │   ├── package.json
 │   └── src/
+│       ├── components/
+│       │   └── ContribGraph.vue
 │       ├── lib/
 │       │   └── types.ts
 │       └── styles/
@@ -86,6 +96,11 @@ felarx/
 ├── narancia.txt
 ├── nix/
 │   ├── .keep
+│   ├── modules/
+│   │   ├── felarx.nix
+│   │   └── scripts/
+│   │       ├── backup.nu
+│   │       └── restore.nu
 │   └── scripts/
 │       └── build-assets.nu
 ├── package-lock.json
