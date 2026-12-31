@@ -24,7 +24,7 @@ ADD
 
 -- Auto-register entities in entity_registry for #AAAAA-00001 cross-linking
 CREATE
-OR REPLACE FUNCTION register_entity() RETURNS TRIGGER LANGUAGE plpgsql AS $ $ BEGIN
+OR REPLACE FUNCTION register_entity() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN
 INSERT INTO
   entity_registry (id, entity_type, title)
 VALUES
@@ -46,7 +46,7 @@ RETURN NEW;
 
 END;
 
-$ $;
+$$;
 
 CREATE TRIGGER trg_reg_projects
 AFTER
@@ -106,7 +106,7 @@ UPDATE
 
 -- Recursive ancestor chain for subproject inheritance (everything except tasks)
 CREATE
-OR REPLACE FUNCTION project_ancestors(p_project_id TEXT) RETURNS TABLE(project_id TEXT, depth INT) LANGUAGE sql STABLE AS $ $ WITH RECURSIVE tree AS (
+OR REPLACE FUNCTION project_ancestors(p_project_id TEXT) RETURNS TABLE(project_id TEXT, depth INT) LANGUAGE sql STABLE AS $$ WITH RECURSIVE tree AS (
   SELECT
     id,
     parent_id,
@@ -131,12 +131,12 @@ SELECT
 FROM
   tree;
 
-$ $;
+$$;
 
 -- Enforce team assignment scope:
 -- global team -> any project; project/subproject team -> its scope project or any descendant subproject
 CREATE
-OR REPLACE FUNCTION check_team_assignment_scope() RETURNS TRIGGER LANGUAGE plpgsql AS $ $ DECLARE v_scope scope_kind;
+OR REPLACE FUNCTION check_team_assignment_scope() RETURNS TRIGGER LANGUAGE plpgsql AS $$ DECLARE v_scope scope_kind;
 
 v_scope_project TEXT;
 
@@ -177,7 +177,7 @@ RETURN NEW;
 
 END;
 
-$ $;
+$$;
 
 CREATE TRIGGER trg_team_assignment_scope BEFORE
 INSERT
