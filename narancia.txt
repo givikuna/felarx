@@ -10,7 +10,6 @@ felarx/
 │   ├── extensions.json
 │   ├── settings.json
 │   └── tasks.json
-├── astro.config.mjs
 ├── backend/
 │   ├── .ocamlformat
 │   ├── bin/
@@ -26,7 +25,10 @@ felarx/
 │       ├── 0001_init.sql
 │       └── 0002_felarx_core_logic.sql
 ├── client-docs/
-│   └── .keep
+│   ├── elm.json
+│   ├── index.html
+│   └── src/
+│       └── Main.elm
 ├── devenv/
 │   ├── hooks/
 │   │   ├── check-merge-conflicts.nix
@@ -72,9 +74,14 @@ felarx/
 │   └── README.md
 ├── dune-workspace
 ├── frontend/
-│   ├── .keep
+│   ├── astro.config.mjs
+│   ├── package-lock.json
+│   ├── package.json
 │   └── src/
-│       └── .keep
+│       ├── lib/
+│       │   └── types.ts
+│       └── styles/
+│           └── felarx.css
 ├── narancia.txt
 ├── nix/
 │   ├── .keep

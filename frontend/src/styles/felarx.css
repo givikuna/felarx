@@ -1,0 +1,67 @@
+:root {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --border: #2a2f3a;
+  --text: #e6eaf2;
+  --muted: #9aa4b2;
+  --accent: #5b8cff;
+  --ok: #2ea043;
+  --warn: #d29922;
+  --danger: #f85149;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.contrib-graph {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 0.75rem 0;
+}
+.contrib-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.contrib-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #1e2430;
+}
+.contrib-cell[data-level="1"] {
+  background: #0e4429;
+}
+.contrib-cell[data-level="2"] {
+  background: #006d32;
+}
+.contrib-cell[data-level="3"] {
+  background: #26a641;
+}
+.contrib-cell[data-level="4"] {
+  background: #39d353;
+}
+
+.badge-on_track {
+  color: var(--ok);
+}
+.badge-approaching {
+  color: var(--warn);
+}
+.badge-at_risk,
+.badge-overdue {
+  color: var(--danger);
+}
