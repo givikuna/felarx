@@ -10,6 +10,7 @@ felarx/
 │   ├── extensions.json
 │   ├── settings.json
 │   └── tasks.json
+├── aigest.json
 ├── backend/
 │   ├── .ocamlformat
 │   ├── bin/

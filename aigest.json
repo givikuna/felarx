@@ -1,0 +1,8 @@
+{
+  "excludeFile": [
+    "./package-lock.json",
+    "./devenv.lock",
+    "./client-docs/index.html",
+    "./frontend/package-lock.json"
+  ]
+}
