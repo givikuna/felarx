@@ -10,6 +10,7 @@ felarx/
 │   ├── extensions.json
 │   ├── settings.json
 │   └── tasks.json
+├── astro.config.mjs
 ├── backend/
 │   ├── .ocamlformat
 │   ├── bin/
@@ -17,8 +18,10 @@ felarx/
 │   │   └── main.ml
 │   ├── dune-project
 │   ├── lib/
+│   │   ├── auth.ml
 │   │   ├── domain.ml
-│   │   └── dune
+│   │   ├── dune
+│   │   └── engine.ml
 │   └── migrations/
 │       ├── 0001_init.sql
 │       └── 0002_felarx_core_logic.sql
@@ -69,12 +72,16 @@ felarx/
 │   └── README.md
 ├── dune-workspace
 ├── frontend/
-│   └── .keep
+│   ├── .keep
+│   └── src/
+│       └── .keep
 ├── narancia.txt
 ├── nix/
 │   ├── .keep
 │   └── scripts/
 │       └── build-assets.nu
+├── package-lock.json
+├── package.json
 ├── README.md
 └── scripts/
     ├── dev/
