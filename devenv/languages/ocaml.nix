@@ -1,4 +1,4 @@
-{ config, ... }:
+{ pkgs, config, ... }:
 let
   ocamlPackages = config.languages.ocaml.packages;
 in
@@ -8,17 +8,15 @@ in
     lsp.enable = true;
   };
 
-  packages = with ocamlPackages; [
-    ocamlformat
-    dream
-    caqti
-    caqti-lwt
-    caqti-driver-postgresql
-    yojson
-    ppx_deriving
-    ppx_deriving_yojson
-    cmarkit
-    alcotest
-    zarith
-  ];
+  packages =
+    (with ocamlPackages; [
+      ocamlformat
+    ])
+    ++ (with pkgs; [
+      pkg-config
+      libev
+      gmp
+      openssl
+      postgresql_16.lib
+    ]);
 }

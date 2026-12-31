@@ -1,0 +1,28 @@
+---
+import "../styles/felarx.css";
+export interface Props {
+  readonly title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — Felarx</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>Felarx</strong>
+      <nav>
+        <a href="/">Dashboard</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+  </body>
+</html>

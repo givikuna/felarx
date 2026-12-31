@@ -1,0 +1,16 @@
+{
+    "tabWidth": 4,
+    "printWidth": 80,
+    "semi": true,
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "arrowParens": "always",
+    "embeddedLanguageFormatting": "auto",
+    "singleAttributePerLine": true,
+    "experimentalOperatorPosition": "start",
+    "bracketSameLine": false,
+    "quoteProps": "as-needed",
+    "endOfLine": "lf",
+    "plugins": ["@huggingface/prettier-plugin-vertical-align"],
+    "alignInGroups": "always"
+}

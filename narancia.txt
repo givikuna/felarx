@@ -6,6 +6,7 @@ felarx/
 ├── .narancia.json
 ├── .ocamlformat
 ├── .pre-commit-config.yaml
+├── .prettierrc
 ├── .vscode/
 │   ├── extensions.json
 │   ├── settings.json
@@ -18,7 +19,11 @@ felarx/
 │   │   └── main.ml
 │   ├── dune-project
 │   ├── lib/
+│   │   ├── api/
+│   │   │   ├── api_auth.ml
+│   │   │   └── api_projects.ml
 │   │   ├── auth.ml
+│   │   ├── db.ml
 │   │   ├── domain.ml
 │   │   ├── dune
 │   │   ├── engine.ml
@@ -83,17 +88,25 @@ felarx/
 │   │   └── .keep
 │   └── README.md
 ├── dune-workspace
+├── flake.nix
 ├── frontend/
 │   ├── astro.config.mjs
 │   ├── package-lock.json
 │   ├── package.json
-│   └── src/
-│       ├── components/
-│       │   └── ContribGraph.vue
-│       ├── lib/
-│       │   └── types.ts
-│       └── styles/
-│           └── felarx.css
+│   ├── src/
+│   │   ├── components/
+│   │   │   └── ContribGraph.vue
+│   │   ├── env.d.ts
+│   │   ├── layouts/
+│   │   │   └── Base.astro
+│   │   ├── lib/
+│   │   │   └── types.ts
+│   │   ├── pages/
+│   │   │   └── index.astro
+│   │   └── styles/
+│   │       └── felarx.css
+│   └── tsconfig.json
+├── global.d.ts
 ├── narancia.txt
 ├── nix/
 │   ├── .keep
