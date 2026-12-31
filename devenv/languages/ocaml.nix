@@ -19,5 +19,6 @@ in
     ppx_deriving_yojson
     cmarkit
     alcotest
+    zarith
   ];
 }

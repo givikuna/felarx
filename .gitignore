@@ -20,6 +20,7 @@ node_modules
 
 # Elm
 /client-docs/elm-stuff/
+./client-docs/index.html
 
 # Nix build symlinks
 result

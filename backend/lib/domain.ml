@@ -4,7 +4,7 @@ type priority =
   | Medium
   | Low
   | Good_to_have
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
 
 type task_state =
   | Unassigned
@@ -13,21 +13,21 @@ type task_state =
   | Waiting_review
   | Under_review
   | Completed
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
 
 type deadline_health =
   | On_track
   | Approaching
   | At_risk
   | Overdue
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
 
 type scope_kind =
   | Global
   | Project
   | Subproject
   | Team
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
 
 type permission =
   | Project_create
@@ -54,7 +54,7 @@ type subtask =
   ; difficulty : int
   ; is_done : bool
   }
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
 
 type task =
   { id : string
@@ -65,12 +65,12 @@ type task =
   ; difficulty : int
   ; state : task_state
   ; assignee_ids : string list
-  ; reviewer_id : float
+  ; reviewer_id : string option
   ; starts_at : float
   ; deadline_at : float option
   ; subtasks : subtask list
   }
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
 
 type actor =
   | Root
@@ -79,4 +79,40 @@ type actor =
       ; username : string
       ; is_super_admin : bool
       }
-[@@deriving show, yojson]
+[@@deriving show, eq, yojson]
+
+type role_grant =
+  { role_id : string
+  ; scope_type : scope_kind
+  ; scope_id : string option
+  ; permissions : permission list
+  }
+[@@deriving show, eq, yojson]
+
+type entity_ref =
+  { id : string
+  ; entity_type : string
+  ; title : string
+  }
+[@@deriving show, eq, yojson]
+
+let permission_of_string (s : string) : permission option =
+  match s with
+  | "project:create" -> Some Project_create
+  | "project:edit" -> Some Project_edit
+  | "subproject:create" -> Some Subproject_create
+  | "role:manage" -> Some Role_manage
+  | "team:manage" -> Some Team_manage
+  | "team:merge" -> Some Team_merge
+  | "task:create" -> Some Task_create
+  | "task:request_add" -> Some Task_request_add
+  | "task:approve_add" -> Some Task_approve_add
+  | "task:assign" -> Some Task_assign
+  | "task:edit" -> Some Task_edit
+  | "task:request_complete" -> Some Task_request_complete
+  | "task:approve_complete" -> Some Task_approve_complete
+  | "template:manage" -> Some Template_manage
+  | "audit:view" -> Some Audit_view
+  | "admin:panel" -> Some Admin_panel
+  | _ -> None
+;;

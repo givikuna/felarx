@@ -1,1 +1,3 @@
 *.sql linguist-detectable=true
+
+client-docs/index.html linguist-detectable=false
