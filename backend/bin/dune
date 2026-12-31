@@ -1,0 +1,4 @@
+(executable
+ (public_name felarx)
+ (name main)
+ (libraries felarx_lib dream))

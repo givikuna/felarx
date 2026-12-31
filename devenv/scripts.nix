@@ -51,7 +51,7 @@ in
       ROOT="''${DEVENV_ROOT:-$(git rev-parse --show-toplevel)}"
       exec nu "$ROOT/nix/scripts/build-assets.nu" "$@"
     '';
-    prod-verify.exec = guileRun "scripts/prod/prod-verify.scm";
+    prod-verify.exec = guileRun "scripts/prod/verify.scm";
 
     # editor tooling (Bash)
     vscode-setup.exec = ''

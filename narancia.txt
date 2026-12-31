@@ -7,10 +7,19 @@ felarx/
 ├── .ocamlformat
 ├── .pre-commit-config.yaml
 ├── .vscode/
+│   ├── extensions.json
 │   ├── settings.json
 │   └── tasks.json
 ├── backend/
-│   └── dune-project
+│   ├── .ocamlformat
+│   ├── bin/
+│   │   ├── dune
+│   │   └── main.ml
+│   ├── dune-project
+│   ├── lib/
+│   │   └── dune
+│   └── migrations/
+│       └── 0001_init.sql
 ├── devenv/
 │   ├── hooks/
 │   │   ├── check-merge-conflicts.nix
@@ -40,6 +49,8 @@ felarx/
 │   │   └── prettier.nix
 │   ├── packages.nix
 │   ├── processes.nix
+│   ├── scripts/
+│   │   └── .keep
 │   ├── scripts.nix
 │   ├── services.nix
 │   └── shell.nix

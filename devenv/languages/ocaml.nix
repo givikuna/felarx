@@ -1,13 +1,6 @@
-{ pkgs, lib, ... }:
+{ config, ... }:
 let
-  cDeps = with pkgs; [
-    libev
-    openssl.dev
-    gmp.dev
-    postgresql_16.dev
-    zlib.dev
-    libffi.dev
-  ];
+  ocamlPackages = config.languages.ocaml.packages;
 in
 {
   languages.ocaml = {
@@ -15,31 +8,16 @@ in
     lsp.enable = true;
   };
 
-  packages =
-    cDeps
-    ++ (with pkgs; [
-      pkg-config
-      autoconf
-      m4
-      patch
-      unzip
-      curl
-      rsync
-    ]);
-
-  env = {
-    PKG_CONFIG_PATH = lib.makeSearchPath "lib/pkgconfig" cDeps;
-    C_INCLUDE_PATH = lib.makeSearchPath "include" cDeps;
-    LIBRARY_PATH = lib.makeSearchPath "lib" (
-      with pkgs;
-      [
-        libev
-        openssl.out
-        gmp.out
-        postgresql_16.lib
-        zlib.out
-        libffi.out
-      ]
-    );
-  };
+  packages = with ocamlPackages; [
+    ocamlformat
+    dream
+    caqti
+    caqti-lwt
+    caqti-driver-postgresql
+    yojson
+    ppx_deriving
+    ppx_deriving_yojson
+    cmarkit
+    alcotest
+  ];
 }

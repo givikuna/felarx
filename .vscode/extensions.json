@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "ocamllabs.ocaml-platform",
+    "jnoortheen.nix-ide",
+    "elmtooling.elm-ls-vscode",
+    "astro-build.astro-vscode",
+    "vue.volar",
+    "esbenp.prettier-vscode",
+    "timonwong.shellcheck",
+    "mkhl.direnv",
+    "editorconfig.editorconfig"
+  ]
+}

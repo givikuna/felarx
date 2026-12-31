@@ -4,6 +4,7 @@
     git
     gnumake
     jq
+    nil
     nixfmt-rfc-style
     postgresql_16
     shellcheck

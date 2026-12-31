@@ -1,0 +1,5 @@
+(library
+ (name felarx_lib)
+ (libraries dream caqti caqti-lwt caqti-driver-postgresql yojson cmarkit)
+ (preprocess
+  (pps ppx_deriving.show ppx_deriving_yojson)))

@@ -1,7 +1,4 @@
-{ pkgs, inputs, ... }:
-let
-  system = pkgs.stdenv.hostPlatform.system;
-in
+{ ... }:
 {
   imports = [
     ./devenv/languages.nix
@@ -23,15 +20,4 @@ in
     # Local dev default only; production reads from a rootSecretKeyFile
     FELARX_ROOT_SECRET_KEY = "dev-root-key-change-me";
   };
-
-  packages = [
-    pkgs.git
-    pkgs.gnumake
-    pkgs.pkg-config
-    pkgs.libev
-    pkgs.openssl
-    pkgs.postgresql_16
-    pkgs.nixfmt-rfc-style
-    inputs.narancia.packages.${system}.narancia
-  ];
 }

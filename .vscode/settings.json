@@ -60,8 +60,14 @@
     "editor.defaultFormatter": "jnoortheen.nix-ide"
   },
   "nix.enableLanguageServer": true,
-  "nix.serverPath": "nil",
-  "nix.formatterPath": "nixfmt",
+  "nix.serverPath": "nixd",
+  "nix.serverSettings": {
+    "nixd": {
+      "formatting": {
+        "command": ["nixfmt"]
+      }
+    }
+  },
   "[elm]": {},
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -77,5 +83,6 @@
   },
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+  "editor.formatOnSave": true
 }
