@@ -5,5 +5,8 @@
         "./client-docs/index.html",
         "./frontend/package-lock.json",
         "./flake.lock"
-    ]
+    ],
+    "dir": {
+        "./dune.lock": { "ignore": true }
+    }
 }

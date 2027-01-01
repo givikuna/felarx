@@ -9,7 +9,11 @@ interface Props {
 
 const props: Props = defineProps<Props>();
 const levelOf: (count: number) => number = (count: number): number =>
-    count <= 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4;
+    count <= 0 ? 0
+    : count <= 2 ? 1
+    : count <= 5 ? 2
+    : count <= 9 ? 3
+    : 4;
 
 const weeks: ComputedRef<readonly (readonly ContributionDay[])[]> = computed(
     (): readonly (readonly ContributionDay[])[] =>

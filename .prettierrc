@@ -8,9 +8,20 @@
     "embeddedLanguageFormatting": "auto",
     "singleAttributePerLine": true,
     "experimentalOperatorPosition": "start",
+    "experimentalTernaries": true,
     "bracketSameLine": false,
     "quoteProps": "as-needed",
     "endOfLine": "lf",
-    "plugins": ["@huggingface/prettier-plugin-vertical-align"],
-    "alignInGroups": "always"
+    "plugins": [
+        "prettier-plugin-astro",
+        "@huggingface/prettier-plugin-vertical-align"
+    ],
+    "overrides": [
+        {
+            "files": "*.astro",
+            "options": {
+                "parser": "astro"
+            }
+        }
+    ]
 }
